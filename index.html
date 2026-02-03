@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Czy będziesz moją walentynką?</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffd6e8, #ffeef6);
+      font-family: 'Comic Sans MS', 'Segoe UI', cursive;
+    }
+
+    .card {
+      background: white;
+      padding: 40px 50px;
+      border-radius: 30px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      text-align: center;
+      max-width: 420px;
+      transition: all 0.4s ease;
+    }
+
+    h1 {
+      color: #ff4d88;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 12px 24px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    #yes {
+      background: #ff77aa;
+      color: white;
+    }
+
+    #no {
+      background: #cccccc;
+      color: #555;
+    }
+
+    .result {
+      margin-top: 25px;
+      font-size: 22px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .cute {
+      color: #ff4d88;
+    }
+
+    .sad {
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Czy będziesz moją walentynką? 💖</h1>
+
+    <div class="buttons">
+      <button id="yes">TAK 💕</button>
+      <button id="no">NIE 💔</button>
+    </div>
+
+    <div id="result" class="result"></div>
+  </div>
+
+    <!-- AUDIO -->
+  <audio id="sadSound" src="sad.mp3" preload="auto"></audio>
+  <audio id="happySound" src="happy.mp3" preload="auto"></audio>
+
+  <script>
+  let audioUnlocked = false;
+  const yesBtn = document.getElementById('yes');
+  const noBtn = document.getElementById('no');
+  const result = document.getElementById('result');
+  const sadSound = document.getElementById('sadSound');
+  const happySound = document.getElementById('happySound');
+
+  let yesChosen = false;
+
+    document.addEventListener('click', () => {
+    if (!audioUnlocked) {
+            happySound.play().then(() => {
+            happySound.pause();
+            happySound.currentTime = 0;
+        });
+            sadSound.play().then(() => {
+            sadSound.pause();
+            sadSound.currentTime = 0;
+        });
+        audioUnlocked = true;
+    }
+    }, { once: true });
+
+
+  yesBtn.addEventListener('mouseenter', () => {
+    if (yesChosen) return; 
+    result.innerHTML = '🥰🙌🐷🐷';
+    result.className = 'result cute';
+    result.style.opacity = 1;
+  });
+
+
+  yesBtn.addEventListener('click', () => {
+    yesChosen = true;
+    result.innerHTML = '✨ Yaay! Widzimy się 14.02 o 17:00 w Roku Izakaya 🍣🍹';
+    result.className = 'result cute';
+    result.style.opacity = 1;
+    if (audioUnlocked) {
+      happySound.currentTime = 0;
+      happySound.play();
+    }
+  });
+
+
+  noBtn.addEventListener('mouseenter', () => {
+    result.innerHTML = '😡🐖';
+    result.className = 'result sad';
+    result.style.opacity = 1;
+    if (audioUnlocked) {
+      sadSound.currentTime = 0;
+      sadSound.play();
+    }
+  });
+
+
+  noBtn.addEventListener('mouseleave', () => {
+    if (yesChosen) {
+      result.innerHTML = '✨ Yaay! Widzimy się 14.02 o 17:00 w Roku Izakaya 🍣🍹';
+      result.className = 'result cute';
+      result.style.opacity = 1;
+    } else {
+      result.style.opacity = 0;
+    }
+  });
+
+
+  yesBtn.addEventListener('mouseleave', () => {
+    if (!yesChosen) {
+      result.style.opacity = 0;
+    }
+  });
+</script>
+
+</body>
+</html>
